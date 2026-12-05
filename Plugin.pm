@@ -62,6 +62,7 @@ sub start_refresh {
     $prefs->set('last_attempt', time());
     $prefs->set('status', 'running');
     my $old = $prefs->get('results') || {};
+    my $previous_artists = $prefs->get('artists') || {};
     my %live = map { $_->{id} => 1 } @$artists;
     my %results = map { $_ => $old->{$_} } grep { $live{$_} } keys %$old;
     my %artist_info;
@@ -82,6 +83,9 @@ sub start_refresh {
         }
         my ($id,$name) = @$artist{qw(id name)};
         $artist_info{$id} = { name => $name };
+        if (($previous_artists->{$id}{name} // '') eq $name && ref($previous_artists->{$id}{candidates}) eq 'ARRAY') {
+            $artist_info{$id}{candidates} = $previous_artists->{$id}{candidates};
+        }
         my $mapping = ($prefs->get('mappings') || {})->{$id};
         if (defined $mapping && $mapping eq '0') {
             delete $results{$id};
