@@ -1,0 +1,18 @@
+use strict;
+use warnings;
+use utf8;
+use Test::More;
+use Time::Local qw(timegm);
+require './Core.pm';
+my $core = 'Plugins::DeezerNewReleases::Core';
+is($core->can('normalize')->("  The\tBAND  "), 'the band', 'normalizes case and spaces');
+is($core->can('match_artist')->('Band', [{id=>1,name=>'Band'},{id=>2,name=>'Unrelated'}])->{id}, 1, 'unique exact match');
+ok(!$core->can('match_artist')->('Band', [{id=>1,name=>'Band'},{id=>2,name=>'band'}]), 'ambiguous exact matches are not selected');
+ok(!$core->can('match_artist')->('Band', [{id=>1,name=>'Bands'}]), 'similar names are not selected');
+is($core->can('cutoff')->(timegm(0,0,0,29,1,2024)), '2023-02-28', 'leap-day cutoff');
+ok(!$core->can('valid_date')->('2025-02-29'), 'invalid date rejected');
+my $now = timegm(0,0,0,5,11,2026);
+my $items = $core->can('releases')->({A => [{id=>1,title=>'One',release_date=>'2026-12-01',local_artist=>'Band'},{id=>2,title=>'Old',release_date=>'2025-12-04'},{id=>3,title=>'Future',release_date=>'2026-12-06'},{id=>4,title=>'Missing'}, {id=>6,title=>'Compilation',record_type=>'compile',release_date=>'2026-01-01'}], B => [{id=>1,title=>'Duplicate',release_date=>'2026-12-01'},{id=>5,title=>'Boundary',release_date=>'2025-12-05'}]}, $now);
+is_deeply([map { $_->{id} } @$items], [1,5], 'filters and sorts dates, removes duplicate IDs');
+is($items->[0]{local_artist}, 'Band', 'preserves display artist');
+done_testing;
