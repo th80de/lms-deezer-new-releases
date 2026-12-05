@@ -1,0 +1,57 @@
+PLUGIN_DEEZERNEWRELEASES
+	EN	Deezer New Releases
+	DE	Deezer-Neuerscheinungen
+PLUGIN_DNR_DESC
+	EN	Recent Deezer releases by local album artists.
+	DE	Aktuelle Deezer-Veröffentlichungen lokaler Albuminterpreten.
+PLUGIN_DNR_REFRESH
+	EN	Refresh now
+	DE	Jetzt aktualisieren
+PLUGIN_DNR_STARTED
+	EN	Refresh started in the background.
+	DE	Aktualisierung im Hintergrund gestartet.
+PLUGIN_DNR_NOT_STARTED
+	EN	Refresh already running or library unavailable; see server log.
+	DE	Aktualisierung läuft bereits oder Bibliothek nicht verfügbar; siehe Serverprotokoll.
+PLUGIN_DNR_DEEZER_MISSING
+	EN	Enable the Deezer local plugin to browse and play releases.
+	DE	Deezer local aktivieren, um Veröffentlichungen zu öffnen und abzuspielen.
+PLUGIN_DNR_LOGIN
+	EN	Sign in to Deezer local to play releases.
+	DE	Bei Deezer local anmelden, um Veröffentlichungen abzuspielen.
+PLUGIN_DNR_LAST
+	EN	Last complete refresh
+	DE	Letzte vollständige Aktualisierung
+PLUGIN_DNR_STATUS_NEVER
+	EN	No refresh has completed yet.
+	DE	Es wurde noch keine Aktualisierung abgeschlossen.
+PLUGIN_DNR_STATUS_RUNNING
+	EN	Refresh in progress.
+	DE	Aktualisierung läuft.
+PLUGIN_DNR_STATUS_OK
+	EN	Refresh complete.
+	DE	Aktualisierung abgeschlossen.
+PLUGIN_DNR_STATUS_PARTIAL
+	EN	Some artists could not be refreshed; previous results are retained.
+	DE	Einige Interpreten konnten nicht aktualisiert werden; bisherige Ergebnisse bleiben erhalten.
+PLUGIN_DNR_STATUS_LIBRARY_ERROR
+	EN	Local library could not be read; see server log.
+	DE	Lokale Bibliothek konnte nicht gelesen werden; siehe Serverprotokoll.
+PLUGIN_DNR_MAPPING
+	EN	Artist mappings
+	DE	Interpretenzuordnungen
+PLUGIN_DNR_MAPPING_DESC
+	EN	Leave blank for automatic matching, enter a Deezer artist ID to select it, or enter 0 to exclude the artist. Save and refresh to apply. Candidates appear after a search.
+	DE	Leer lassen für automatische Zuordnung, Deezer-Interpreten-ID eingeben zur Auswahl oder 0 zum Ausschließen. Speichern und aktualisieren. Vorschläge erscheinen nach einer Suche.
+PLUGIN_DNR_INVALID_MAPPING
+	EN	Only numeric Deezer IDs, 0, or an empty field are allowed.
+	DE	Nur numerische Deezer-IDs, 0 oder ein leeres Feld sind erlaubt.
+PLUGIN_DNR_ARTIST
+	EN	Local artist
+	DE	Lokaler Interpret
+PLUGIN_DNR_STATUS
+	EN	Status / automatic ID
+	DE	Status / automatische ID
+PLUGIN_DNR_CANDIDATES
+	EN	Candidates
+	DE	Vorschläge
