@@ -55,3 +55,9 @@ PLUGIN_DNR_STATUS
 PLUGIN_DNR_CANDIDATES
 	EN	Candidates
 	DE	Vorschläge
+PLUGIN_DNR_SELECT_FIRST
+	EN	Select first suggestion for ambiguous artists
+	DE	Ersten Vorschlag für mehrdeutige Interpreten übernehmen
+PLUGIN_DNR_SELECT_FIRST_DESC
+	EN	Only empty ID fields are filled. Orange names differ from the local artist. Review and save the settings, then refresh. Suggestions use Deezer's order.
+	DE	Nur leere ID-Felder werden ausgefüllt. Orange Namen weichen vom lokalen Interpreten ab. Zuordnungen prüfen und Einstellungen speichern, dann aktualisieren. Die Reihenfolge stammt von Deezer.
