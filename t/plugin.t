@@ -51,6 +51,7 @@ like($http[0][0], qr{/artist/22/albums}, 'manual mapping used');
 respond({data=>[]});
 (shift @timers)->();
 is($prefs{status}, 'partial', 'failure reported');
+is_deeply([map { $_->{id} } @{$prefs{artists}{2}{candidates}}], [20,21], 'previous suggestions retained when a manual mapping is refreshed');
 is($prefs{results}{1}[0]{id}, 100, 'previous result retained on failure');
 is($prefs{last_success}, $last, 'partial refresh does not claim complete success');
 $plugin->shutdownPlugin();
