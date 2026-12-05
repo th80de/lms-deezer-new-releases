@@ -2,7 +2,7 @@
 <extension>
   <name>PLUGIN_DEEZERNEWRELEASES</name>
   <module>Plugins::DeezerNewReleases::Plugin</module>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
   <defaultState>enabled</defaultState>
   <description>PLUGIN_DNR_DESC</description>
   <category>musicservices</category>
