@@ -18,9 +18,14 @@
         var field = row.querySelector('.dnr-id');
         var local = row.querySelector('.dnr-local-name');
         if (!field || !local) return;
-        var chosen = Array.prototype.find.call(row.querySelectorAll('.dnr-candidate'), function (candidate) {
-            return candidate.getAttribute('data-id') === field.value.trim();
-        });
+        var candidates = row.querySelectorAll('.dnr-candidate');
+        var chosen = null;
+        for (var i = 0; i < candidates.length; i++) {
+            if (candidates[i].getAttribute('data-id') === field.value.trim()) {
+                chosen = candidates[i];
+                break;
+            }
+        }
         local.style.color = chosen && chosen.getAttribute('data-different') === '1' ? '#e38845' : '';
     }
     button.addEventListener('click', function () {
