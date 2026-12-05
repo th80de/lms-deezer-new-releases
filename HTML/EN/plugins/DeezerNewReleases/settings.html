@@ -2,11 +2,40 @@
 [% PROCESS settings/header.html %]
 [% WRAPPER setting title="PLUGIN_DNR_MAPPING" desc="PLUGIN_DNR_MAPPING_DESC" %]
 <input name="refresh" type="submit" value="[% 'PLUGIN_DNR_REFRESH' | string %]" class="stdclick" />
-<table>
+<button type="button" class="stdclick" id="dnr-select-first">[% 'PLUGIN_DNR_SELECT_FIRST' | string %]</button>
+<p>[% 'PLUGIN_DNR_SELECT_FIRST_DESC' | string %]</p>
+<table id="dnr-mappings">
 <tr><th>[% 'PLUGIN_DNR_ARTIST' | string %]</th><th>[% 'PLUGIN_DNR_STATUS' | string %]</th><th>Deezer ID</th><th>[% 'PLUGIN_DNR_CANDIDATES' | string %]</th></tr>
 [% FOREACH artist IN artists %]
-<tr><td>[% artist.name | html %]</td><td>[% artist.status | html %] [% artist.deezer_id | html %]</td><td><input class="stdedit" name="mapping_[% artist.id | html %]" value="[% artist.mapping | html %]" size="12" /></td><td>[% FOREACH candidate IN artist.candidates %][% candidate.name | html %] (ID [% candidate.id | html %])<br />[% END %]</td></tr>
+<tr data-status="[% artist.status | html %]"><td class="dnr-local-name">[% artist.name | html %]</td><td>[% artist.status | html %] [% artist.deezer_id | html %]</td><td><input class="stdedit dnr-id" name="mapping_[% artist.id | html %]" value="[% artist.mapping | html %]" size="12" /></td><td>[% FOREACH candidate IN artist.candidates %]<span class="dnr-candidate" data-id="[% candidate.id | html %]" data-different="[% IF candidate.different %]1[% ELSE %]0[% END %]" [% IF candidate.different %]style="color: #e38845"[% END %]>[% candidate.name | html %] (ID [% candidate.id | html %])</span><br />[% END %]</td></tr>
 [% END %]
 </table>
+<script>
+(function () {
+    var table = document.getElementById('dnr-mappings');
+    var button = document.getElementById('dnr-select-first');
+    function updateName(row) {
+        var field = row.querySelector('.dnr-id');
+        var local = row.querySelector('.dnr-local-name');
+        if (!field || !local) return;
+        var chosen = Array.prototype.find.call(row.querySelectorAll('.dnr-candidate'), function (candidate) {
+            return candidate.getAttribute('data-id') === field.value.trim();
+        });
+        local.style.color = chosen && chosen.getAttribute('data-different') === '1' ? '#e38845' : '';
+    }
+    button.addEventListener('click', function () {
+        Array.prototype.forEach.call(table.querySelectorAll('tr[data-status="ambiguous"]'), function (row) {
+            var field = row.querySelector('.dnr-id');
+            var first = row.querySelector('.dnr-candidate');
+            if (field && first && !field.value.trim()) field.value = first.getAttribute('data-id');
+            updateName(row);
+        });
+    });
+    table.addEventListener('input', function (event) {
+        if (event.target.classList.contains('dnr-id')) updateName(event.target.closest('tr'));
+    });
+    Array.prototype.forEach.call(table.querySelectorAll('tr[data-status]'), updateName);
+}());
+</script>
 [% END %]
 [% PROCESS settings/footer.html %]
