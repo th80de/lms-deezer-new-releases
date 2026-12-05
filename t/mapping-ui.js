@@ -16,7 +16,9 @@ const handlers = {};
 const table = {querySelectorAll: selector => selector.includes('ambiguous') ? rows.filter(r=>r.status==='ambiguous') : rows, addEventListener: (type, cb) => handlers[type]=cb};
 const button = {addEventListener: (type, cb) => handlers.click=cb};
 const document = {getElementById: id => id === 'dnr-mappings' ? table : button};
-vm.runInNewContext(script, {document, Array});
+// Prototype.js replaces Array.prototype.find with detect, which cannot run on NodeLists.
+const prototypeArray = {prototype: {forEach: Array.prototype.forEach, find: function () { throw new TypeError('this.each is not a function'); }}};
+vm.runInNewContext(script, {document, Array: prototypeArray});
 handlers.click();
 assert.strictEqual(rows[0].field.value,'1');
 assert.strictEqual(rows[0].local.style.color,'#e38845');
