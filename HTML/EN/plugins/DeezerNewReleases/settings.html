@@ -1,0 +1,12 @@
+[% title = "PLUGIN_DEEZERNEWRELEASES" %]
+[% PROCESS settings/header.html %]
+[% WRAPPER setting title="PLUGIN_DNR_MAPPING" desc="PLUGIN_DNR_MAPPING_DESC" %]
+<input name="refresh" type="submit" value="[% 'PLUGIN_DNR_REFRESH' | string %]" class="stdclick" />
+<table>
+<tr><th>[% 'PLUGIN_DNR_ARTIST' | string %]</th><th>[% 'PLUGIN_DNR_STATUS' | string %]</th><th>Deezer ID</th><th>[% 'PLUGIN_DNR_CANDIDATES' | string %]</th></tr>
+[% FOREACH artist IN artists %]
+<tr><td>[% artist.name | html %]</td><td>[% artist.status | html %] [% artist.deezer_id | html %]</td><td><input class="stdedit" name="mapping_[% artist.id | html %]" value="[% artist.mapping | html %]" size="12" /></td><td>[% FOREACH candidate IN artist.candidates %][% candidate.name | html %] (ID [% candidate.id | html %])<br />[% END %]</td></tr>
+[% END %]
+</table>
+[% END %]
+[% PROCESS settings/footer.html %]
