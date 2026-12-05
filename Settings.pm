@@ -4,6 +4,7 @@ use warnings;
 use base qw(Slim::Web::Settings);
 use Slim::Utils::Prefs;
 use Slim::Utils::Strings qw(string);
+use Plugins::DeezerNewReleases::Core;
 my $prefs = preferences('plugin.deezernewreleases');
 sub name { Slim::Web::HTTP::CSRF->protectName('PLUGIN_DEEZERNEWRELEASES') }
 sub page { Slim::Web::HTTP::CSRF->protectURI('plugins/DeezerNewReleases/settings.html') }
@@ -29,6 +30,13 @@ sub beforeRender {
     my ($class,$params) = @_;
     my $artists = $prefs->get('artists') || {};
     my $map = $prefs->get('mappings') || {};
-    $params->{artists} = [ map { +{ id => $_, name => $artists->{$_}{name}, status => $artists->{$_}{status}, deezer_id => $artists->{$_}{deezer_id}, candidates => $artists->{$_}{candidates}, mapping => $map->{$_} } } sort { lc($artists->{$a}{name}) cmp lc($artists->{$b}{name}) } keys %$artists ];
+    $params->{artists} = [ map {
+        my $id = $_;
+        my $info = $artists->{$id};
+        my @candidates = grep { ref($_) eq 'HASH' && defined($_->{id}) && $_->{id} =~ /^[1-9]\d*$/ && defined($_->{name}) && length($_->{name}) } @{ $info->{candidates} || [] };
+        splice @candidates, 5 if @candidates > 5;
+        my @visible = map { +{ %$_, different => Plugins::DeezerNewReleases::Core::normalize($_->{name}) ne Plugins::DeezerNewReleases::Core::normalize($info->{name}) } } @candidates;
+        +{ id => $id, name => $info->{name}, status => $info->{status}, deezer_id => $info->{deezer_id}, candidates => \@visible, mapping => $map->{$id} }
+    } sort { lc($artists->{$a}{name}) cmp lc($artists->{$b}{name}) } keys %$artists ];
 }
 1;
