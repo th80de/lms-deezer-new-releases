@@ -22,7 +22,7 @@ Das Plugin aktivieren und LMS neu starten. Alternativ das Release-ZIP im Plugins
 
 Beim ersten Start läuft ein Abgleich im Hintergrund, danach einmal pro Woche. Im Plugin-Menü oder den Plugin-Einstellungen startet **Jetzt aktualisieren** eine zusätzliche Suche. Eine laufende Suche wird nicht doppelt gestartet. Die Liste zeigt das Datum des letzten vollständig erfolgreichen Laufs; bei Ausfällen werden vorhandene Ergebnisse betroffener Künstler beibehalten.
 
-In **Einstellungen → Plugins → Deezer-Neuerscheinungen** zeigt eine Tabelle das Ergebnis der Künstlerzuordnung und Deezer-Vorschläge. Ein leeres ID-Feld verwendet die automatische Zuordnung: Nur genau ein Treffer mit gleichem Namen (Groß-/Kleinschreibung und Leerraum werden normalisiert) wird übernommen. Eine Deezer-Künstler-ID erzwingt die Auswahl; `0` schließt den Künstler aus. Nach Änderungen speichern und die Suche erneut starten. Die numerische ID steht in der Deezer-Künstler-URL oder bei den Vorschlägen in der Tabelle. Eine vollständige Neuanlage der LMS-Datenbank kann interne Künstler-IDs ändern; Zuordnungen anschließend prüfen.
+In **Einstellungen → Plugins → Deezer-Neuerscheinungen** zeigt eine Tabelle das Ergebnis der Künstlerzuordnung und Deezer-Vorschläge. Ein leeres ID-Feld verwendet die automatische Zuordnung: Nur genau ein Treffer mit gleichem Namen (Groß-/Kleinschreibung und Leerraum werden normalisiert) wird übernommen. Eine Deezer-Künstler-ID erzwingt die Auswahl; `0` schließt den Künstler aus. Nach Änderungen speichern und die Suche erneut starten. Die numerische ID steht in der Deezer-Künstler-URL oder bei den Vorschlägen in der Tabelle. Der Button **Ersten Vorschlag für mehrdeutige Interpreten übernehmen** füllt nur leere Felder mit dem ersten Vorschlag. Vorhandene IDs und Ausschlüsse bleiben erhalten. Die fünf sichtbaren Vorschläge behalten die Reihenfolge von Deezer; diese garantiert nicht den richtigen Treffer. Abweichende Namen sind orange markiert. Änderungen überprüfen, speichern und die Suche erneut starten. Eine vollständige Neuanlage der LMS-Datenbank kann interne Künstler-IDs ändern; Zuordnungen anschließend prüfen.
 
 Bereits lokal vorhandene Alben werden ebenfalls angezeigt. Fehlt bei einem Release ein gültiges Datum, kann es nicht in die Liste aufgenommen werden. Bei nicht erreichbarer API, ungültigen Antworten oder fehlender lokaler Bibliothek zeigt das Plugin einen Status; weitere Hinweise stehen im LMS-Serverprotokoll. Die Abfrage verwendet die öffentliche Deezer-Katalog-API und kopiert keine Deezer-Zugangsdaten.
 
@@ -30,6 +30,7 @@ Bereits lokal vorhandene Alben werden ebenfalls angezeigt. Fehlt bei einem Relea
 
 ```sh
 prove -v t/*.t
+node t/mapping-ui.js
 xmllint --noout install.xml
 ```
 
